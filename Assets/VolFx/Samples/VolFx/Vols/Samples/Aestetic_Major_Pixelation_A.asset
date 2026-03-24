@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
+  m_Name: Aestetic_Major_Pixelation_A
+  m_EditorClassIdentifier: 
+  components:
+  - {fileID: 4184419851040401862}
+  - {fileID: 30814229682207973}
+--- !u!114 &30814229682207973
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb2952b95454955ba507c3d96778a76, type: 3}
+  m_Name: VhsVol
+  m_EditorClassIdentifier: VolFx::VolFx.VhsVol
+  active: 1
+  _weight:
+    m_OverrideState: 1
+    m_Value: 0.142
+  _tape:
+    m_OverrideState: 1
+    m_Value: 0.46
+  _shades:
+    m_OverrideState: 1
+    m_Value: 0.73
+  _rocking:
+    m_OverrideState: 1
+    m_Value: 0.0205
+  _squeeze:
+    m_OverrideState: 1
+    m_Value: 0.167
+  _density:
+    m_OverrideState: 1
+    m_Value: 0
+  _intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  _scale:
+    m_OverrideState: 1
+    m_Value: 0.72
+  _flickering:
+    m_OverrideState: 1
+    m_Value: 0
+  _lines:
+    m_OverrideState: 1
+    m_Value: 1
+  _color:
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 0, b: 0, a: 1}
+  _bleed:
+    m_OverrideState: 1
+    m_Value: 0.7
+  _flow:
+    m_OverrideState: 1
+    m_Value: 9.3
+  _pulsation:
+    m_OverrideState: 1
+    m_Value: 5.15
+--- !u!114 &4184419851040401862
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 772ef47f3fce34346bbb42fb4f5434b8, type: 3}
+  m_Name: PixelationVol
+  m_EditorClassIdentifier: 
+  active: 1
+  m_Scale:
+    m_OverrideState: 1
+    m_Value: 1
+  m_Grid:
+    m_OverrideState: 1
+    m_Value: 0.993
+  m_Roundness:
+    m_OverrideState: 1
+    m_Value: 0.368
+  m_Color:
+    m_OverrideState: 1
+    m_Value: {r: 0, g: 0, b: 0, a: 0}
+    hdr: 0
+  m_Palette:
+    m_OverrideState: 1
+    m_Value: {fileID: 2800000, guid: de59be140a6a3f640a33401ee7c83c18, type: 3}
+  m_Impact:
+    m_OverrideState: 1
+    m_Value: 0
+  m_Crisp:
+    m_OverrideState: 1
+    m_Value: 1

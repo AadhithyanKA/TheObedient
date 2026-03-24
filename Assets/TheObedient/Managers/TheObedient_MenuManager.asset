@@ -1,5 +1,105 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9027459766353926181
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5f455f0e4a864975bf60bc153fbe20d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AC::AC.Menu
+  menuSource: 2
+  canvas: {fileID: 0}
+  canvasAssetKey: 
+  canvasID: 333256
+  rectTransform: {fileID: 0}
+  rectTransformID: 333494
+  uiTransitionType: 1
+  uiPositionType: 0
+  _isLocked: 0
+  id: 19
+  title: LiftUI
+  manualSize: {x: 0, y: 0}
+  positionType: 0
+  manualPosition: {x: 0, y: 0}
+  positionSmoothing: 0
+  alignment: 4
+  toggleKey: 
+  ignoreMouseClicks: 0
+  pauseWhenEnabled: 0
+  showWhenPaused: 0
+  canClickInCutscene: 0
+  enabledOnStart: 0
+  actionListOnTurnOn: {fileID: 11400000, guid: a40ddb4c7390a4d5b887cd56fe7cd4de, type: 2}
+  actionListOnTurnOff: {fileID: 11400000, guid: 529953228562e4000985fdce2104de69, type: 2}
+  updateWhenFadeOut: 1
+  hideDuringSaveScreenshots: 1
+  useTextMeshProComponents: 0
+  fitWithinScreen: 1
+  backgroundTexture: {fileID: 0}
+  visibleElements: []
+  transitionProgress: 0
+  appearType: 0
+  speechMenuType: 0
+  speechMenuLimit: 0
+  limitToCharacters: 
+  forceSubtitles: 0
+  moveWithCharacter: 1
+  selected_element: {fileID: 0}
+  selected_slot: 0
+  autoSelectFirstVisibleElement: 0
+  firstSelectedElement: 
+  elements: []
+  spacing: 0.5
+  sizeType: 0
+  autoSizeEveryFrame: 0
+  orientation: 1
+  transitionType: 4
+  panDirection: 0
+  panMovement: 1
+  timeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panDistance: 0.5
+  fadeSpeed: 0.5
+  zoomAnchor: 4
+  zoomElements: 0
+  oneMenuPerSpeech: 0
+  speechProximityLimit: 0
+  speechProximityDistance: 10
+  deleteUIWhenTurnOff: 0
+  biggestElementSize: {x: 0, y: 0}
+  rect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
 --- !u!114 &-8945809170091852086
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1171,7 +1271,7 @@ MonoBehaviour:
   canvas: {fileID: 22300000, guid: 02218da7ed83f467fb7ae8049f540dbc, type: 3}
   canvasAssetKey: 
   canvasID: 0
-  rectTransform: {fileID: 0}
+  rectTransform: {fileID: 22400036, guid: 02218da7ed83f467fb7ae8049f540dbc, type: 3}
   rectTransformID: 1765320
   uiTransitionType: 1
   uiPositionType: 0
@@ -1201,7 +1301,7 @@ MonoBehaviour:
   - {fileID: -8419451300312563392}
   - {fileID: 4536382481161363963}
   transitionProgress: 0
-  appearType: 1
+  appearType: 0
   speechMenuType: 0
   speechMenuLimit: 0
   limitToCharacters: 
@@ -4004,7 +4104,7 @@ MonoBehaviour:
   canvas: {fileID: 7659351333859883267, guid: ffa2b791d312c4f62bbf52e7c228fc15, type: 3}
   canvasAssetKey: 
   canvasID: 0
-  rectTransform: {fileID: 0}
+  rectTransform: {fileID: 3973703950780334641, guid: ffa2b791d312c4f62bbf52e7c228fc15, type: 3}
   rectTransformID: 7446
   uiTransitionType: 3
   uiPositionType: 0
@@ -4031,7 +4131,7 @@ MonoBehaviour:
   backgroundTexture: {fileID: 0}
   visibleElements: []
   transitionProgress: 0
-  appearType: 15
+  appearType: 0
   speechMenuType: 0
   speechMenuLimit: 0
   limitToCharacters: 
@@ -5127,6 +5227,7 @@ MonoBehaviour:
   - {fileID: -1860701871995693407}
   - {fileID: 8712839230837099622}
   - {fileID: -6353391601438227723}
+  - {fileID: -9027459766353926181}
   globalDepth: 0
   pauseTexture: {fileID: 0}
   scaleTextEffects: 0
