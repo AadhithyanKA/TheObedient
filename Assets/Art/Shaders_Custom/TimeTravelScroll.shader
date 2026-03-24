@@ -1,9 +1,11 @@
 Shader "Custom/TimeTravelScroll"
 {
+    
     Properties
     {
         _MainTex ("Texture", 2D) = "white" {}
-        _ScrollDirection ("Scroll Direction", Vector) = (1, 0, 0, 0)
+
+        _ScrollDirection ("Scroll Direction (XY)", Vector) = (1, 0, 0, 0)
         _ScrollSpeed ("Scroll Speed", Float) = 1.0
 
         _DistortionStrength ("Distortion Strength", Range(0,1)) = 0.1
@@ -16,6 +18,8 @@ Shader "Custom/TimeTravelScroll"
 
         Pass
         {
+            Name "ForwardUnlit"
+
             HLSLPROGRAM
 
             #pragma vertex vert
@@ -26,13 +30,13 @@ Shader "Custom/TimeTravelScroll"
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                float2 uv : TEXCOORD0;
+                float2 uv         : TEXCOORD0;
             };
 
             struct Varyings
             {
                 float4 positionHCS : SV_POSITION;
-                float2 uv : TEXCOORD0;
+                float2 uv          : TEXCOORD0;
             };
 
             TEXTURE2D(_MainTex);
@@ -41,11 +45,12 @@ Shader "Custom/TimeTravelScroll"
             float4 _MainTex_ST;
 
             float2 _ScrollDirection;
-            float _ScrollSpeed;
+            float  _ScrollSpeed;
 
-            float _DistortionStrength;
-            float _DistortionScale;
+            float  _DistortionStrength;
+            float  _DistortionScale;
 
+            // 🔷 Vertex
             Varyings vert (Attributes v)
             {
                 Varyings o;
@@ -54,26 +59,43 @@ Shader "Custom/TimeTravelScroll"
                 return o;
             }
 
-            float noise(float2 p)
+            // 🔷 Smooth periodic noise (seamless)
+            float seamlessNoise(float2 p)
             {
-                return sin(p.x) * sin(p.y);
+                return sin(p.x) * cos(p.y);
             }
 
+            // 🔷 Fragment
             half4 frag (Varyings i) : SV_Target
             {
                 float time = _Time.y;
 
-                // 🔷 Scroll UV
-                float2 scrollOffset = _ScrollDirection * _ScrollSpeed * time;
+                // =========================
+                // 1. Scroll UV
+                // =========================
+                float2 uv = i.uv + (_ScrollDirection * _ScrollSpeed * time);
 
-                // 🔷 Procedural distortion
-                float distortion = noise(i.uv * _DistortionScale + time);
+                // Wrap UV (removes seam)
+                uv = frac(uv);
+
+                // =========================
+                // 2. Procedural Distortion
+                // =========================
+                float2 noiseUV = uv * _DistortionScale + time;
+
+                float distortion = seamlessNoise(noiseUV);
+
                 float2 distortionOffset = distortion * _DistortionStrength;
 
-                float2 finalUV = i.uv + scrollOffset + distortionOffset;
+                uv += distortionOffset;
 
-                // 🔷 Sample texture
-                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, finalUV);
+                // Wrap AGAIN after distortion (critical)
+                uv = frac(uv);
+
+                // =========================
+                // 3. Sample Texture
+                // =========================
+                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
 
                 return col;
             }

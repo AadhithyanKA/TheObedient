@@ -606,7 +606,7 @@ MonoBehaviour:
   hotspotDetector: {fileID: 8907064987191691740}
   toggleRun: 0
   autoSyncHotspotState: 1
-  jumpSpeed: 4
+  jumpSpeed: 8.9
   runningLocked: 0
   upMovementLocked: 0
   downMovementLocked: 0
